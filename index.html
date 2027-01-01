@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chicken Land — Poulet Croustillant, Grillades &amp; Commande WhatsApp au Cameroun</title>
+  <meta name="description" content="Chicken Land au Cameroun : grillades, menus poulet croustillant, boissons et extras en FCFA. Livraison à Yaoundé, Douala et Bafoussam ou retrait sur place via WhatsApp." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://e39825.github.io/chicken-land/" />
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:type" content="restaurant" />
+  <meta property="og:site_name" content="Chicken Land" />
+  <meta property="og:locale" content="fr_CM" />
+  <meta property="og:title" content="Chicken Land — Grillades, Menus &amp; Commande WhatsApp" />
+  <meta property="og:description" content="Composez votre commande en FCFA avec livraison à Yaoundé, Douala ou Bafoussam et paiement Orange Money, MTN MoMo ou espèces." />
+  <meta property="og:url" content="https://e39825.github.io/chicken-land/" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            braise: {
+              DEFAULT: '#9E1B1B',
+              dark: '#701010',
+              light: '#C62B2B',
+            },
+            dore: {
+              DEFAULT: '#F59E0B',
+              light: '#FBBF24',
+              dark: '#B45309',
+            },
+            creme: '#FFF9F0',
+            charbon: '#161110',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Schema.org JSON-LD Restaurant -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "name": "Chicken Land",
+      "url": "https://e39825.github.io/chicken-land/",
+      "servesCuisine": ["Grillades", "Poulet frit", "Fast-food camerounais"],
+      "priceRange": "FCFA",
+      "currenciesAccepted": "XAF",
+      "paymentAccepted": ["Orange Money", "MTN Mobile Money", "Espèces à la livraison"],
+      "areaServed": [
+        { "@type": "City", "name": "Yaoundé" },
+        { "@type": "City", "name": "Douala" },
+        { "@type": "City", "name": "Bafoussam" }
+      ]
+    }
+  </script>
+
+  <style>
+    /* Animations CSS légères et fluides */
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes pulseRing {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.38); }
+      50% { box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); }
+    }
+    .animate-float-soft {
+      animation: floatSoft 4.4s ease-in-out infinite;
+    }
+    .animate-pulse-ring {
+      animation: pulseRing 2.6s ease-in-out infinite;
+    }
+    .card-lift {
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 32px -14px rgba(22, 17, 16, 0.22);
+    }
+    .drawer-backdrop {
+      transition: opacity 0.24s ease;
+    }
+    .drawer-panel {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body class="bg-creme text-charbon antialiased selection:bg-dore/30 selection:text-charbon">
+
+  <!-- Bandeau Promotionnel / Sponsoring Personnalisable -->
+  <div id="promo-banner" class="bg-charbon text-creme border-b border-dore/35">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+      <div class="flex items-center gap-2 min-w-0">
+        <span id="promo-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full font-extrabold bg-dore text-charbon shrink-0">
+          PROMO
+        </span>
+        <p id="promo-text" class="truncate font-medium">
+          Menu Duo Grillé + 2 Boissons à 6 800 FCFA — Livraison offerte dès 15 000 FCFA.
+        </p>
+      </div>
+      <button
+        type="button"
+        id="open-promo-editor"
+        class="text-dore-light hover:text-white underline underline-offset-2 font-semibold shrink-0 cursor-pointer"
+      >
+        Éditer promo / pub
+      </button>
+    </div>
+  </div>
+
+  <!-- En-tête Sticky -->
+  <header class="sticky top-0 z-40 bg-charbon/95 backdrop-blur border-b border-white/10 text-creme">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- Marque -->
+      <a href="#" class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-braise-light to-braise border border-dore/60 flex items-center justify-center shadow-lg shrink-0">
+          <svg class="w-6 h-6 text-dore-light" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M17.5 3a4.5 4.5 0 0 0-4.47 4.02L6.2 13.85a3.25 3.25 0 1 0 3.95 3.95l6.83-6.83A4.5 4.5 0 1 0 17.5 3Z" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="font-black tracking-tight text-base sm:text-lg text-white truncate">Chicken Land</span>
+            <span id="kitchen-status" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              Ouvert
+            </span>
+          </div>
+          <p class="text-[11px] text-creme/70 truncate">Cameroun • XAF (FCFA)</p>
+        </div>
+      </a>
+
+      <!-- Navigation Desktop -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-creme/85">
+        <a href="#carte" class="hover:text-dore-light transition-colors">Carte</a>
+        <a href="#sponsoring" class="hover:text-dore-light transition-colors">Promos &amp; Pub</a>
+        <a href="#zones" class="hover:text-dore-light transition-colors">Zones &amp; Paiement</a>
+      </nav>
+
+      <!-- Actions Panier & Menu Mobile -->
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          id="open-cart-btn"
+          class="relative inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl bg-dore hover:bg-dore-light text-charbon font-bold text-sm shadow-md transition-all active:scale-95 cursor-pointer animate-pulse-ring"
+          aria-label="Ouvrir le panier"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm-8 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z" />
+          </svg>
+          <span>Panier</span>
+          <span id="cart-badge" class="inline-flex items-center justify-center min-w-[1.35rem] h-5 px-1.5 rounded-full bg-braise text-white text-xs font-extrabold">
+            0
+          </span>
+        </button>
+
+        <button
+          type="button"
+          id="mobile-nav-btn"
+          class="md:hidden p-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white cursor-pointer"
+          aria-label="Ouvrir le menu"
+          aria-expanded="false"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobile-nav" class="hidden md:hidden border-t border-white/10 bg-charbon px-4 py-3 space-y-1 text-sm font-medium">
+      <a href="#carte" class="block px-3 py-2.5 rounded-lg hover:bg-white/10">Carte</a>
+      <a href="#sponsoring" class="block px-3 py-2.5 rounded-lg hover:bg-white/10">Promos &amp; Pub</a>
+      <a href="#zones" class="block px-3 py-2.5 rounded-lg hover:bg-white/10">Zones &amp; Paiement</a>
+      <div class="pt-2 flex items-center justify-between px-3 text-xs text-emerald-300">
+        <span id="mobile-status-label">Statut : Ouvert</span>
+        <button type="button" id="toggle-status-btn" class="underline text-dore-light cursor-pointer">Basculer</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-charbon via-braise-dark to-braise text-creme">
+    <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-dore/15 blur-3xl pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-dore/40 text-dore-light text-xs sm:text-sm font-semibold">
+          <span>🔥</span>
+          <span>Grillades fumées • Menus généreux • Commande WhatsApp</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.08] text-white">
+          Poulet doré &amp; <span class="text-dore-light">grillades</span> qui réveillent le quartier.
+        </h1>
+
+        <p class="text-base sm:text-lg text-creme/85 max-w-2xl leading-relaxed">
+          Commandez en quelques clics vos grillades, menus complets, boissons fraîches et extras. Livraison rapide à <strong>Yaoundé</strong>, <strong>Douala</strong> et <strong>Bafoussam</strong>, ou retrait sur place.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 sm:gap-4 pt-1">
+          <a
+            href="#carte"
+            class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-dore hover:bg-dore-light text-charbon font-extrabold text-sm sm:text-base shadow-xl transition-transform active:scale-95"
+          >
+            <span>Voir la carte</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0-5 5m5-5H6" />
+            </svg>
+          </a>
+          <button
+            type="button"
+            id="quick-add-family"
+            class="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-sm sm:text-base transition-colors cursor-pointer"
+          >
+            <span>+ Menu Famille (16 500 FCFA)</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 sm:gap-6 pt-4 border-t border-white/15 max-w-xl">
+          <div>
+            <p class="text-xl sm:text-2xl font-black text-dore-light">15 000</p>
+            <p class="text-xs text-creme/75">FCFA : livraison offerte</p>
+          </div>
+          <div>
+            <p class="text-xl sm:text-2xl font-black text-dore-light">3 villes</p>
+            <p class="text-xs text-creme/75">Yaoundé, Douala, Bafoussam</p>
+          </div>
+          <div>
+            <p class="text-xl sm:text-2xl font-black text-dore-light">OM &amp; MoMo</p>
+            <p class="text-xs text-creme/75">+ Espèces à la livraison</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Carte Mise en Avant -->
+      <div class="lg:col-span-5">
+        <div class="relative rounded-3xl bg-creme text-charbon p-5 sm:p-6 shadow-2xl border-2 border-dore/60 animate-float-soft">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-braise text-white">Best-seller</span>
+            <span class="text-xs font-bold text-dore-dark">Livraison offerte</span>
+          </div>
+
+          <div class="rounded-2xl bg-gradient-to-br from-dore/25 via-braise/10 to-charbon/10 p-6 flex flex-col items-center justify-center text-center border border-braise/15">
+            <svg class="w-24 h-24 text-braise" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+              <circle cx="60" cy="60" r="52" fill="#F59E0B" fill-opacity="0.18" />
+              <path d="M35 76c0-18 14-34 32-34 11 0 20 5 25 13 6 1 11 6 11 12 0 7-6 13-13 13H43c-5 0-8-2-8-4Z" fill="#9E1B1B" />
+              <path d="M44 68c4-10 13-17 24-17 8 0 15 4 19 10" stroke="#FBBF24" stroke-width="5" stroke-linecap="round" />
+              <circle cx="32" cy="84" r="8" fill="#FFF9F0" stroke="#B45309" stroke-width="3" />
+            </svg>
+            <h2 class="mt-3 text-xl sm:text-2xl font-black text-charbon">Menu Famille Chicken Land</h2>
+            <p class="mt-1 text-sm text-charbon/75">Poulet braisé entier, 2 alloco XL, frites maison &amp; 4 boissons.</p>
+          </div>
+
+          <div class="mt-5 flex items-center justify-between gap-4">
+            <div>
+              <span class="text-xs uppercase tracking-wider font-semibold text-charbon/60">Prix</span>
+              <p class="text-2xl font-black text-braise">16 500 FCFA</p>
+            </div>
+            <button
+              type="button"
+              data-add-id="menu-famille"
+              class="px-5 py-3 rounded-xl bg-braise hover:bg-braise-dark text-white font-bold text-sm shadow-lg transition-transform active:scale-95 cursor-pointer"
+            >
+              + Ajouter
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section Sponsoring & Promos -->
+  <section id="sponsoring" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <article class="rounded-2xl bg-white border border-charbon/10 p-5 card-lift flex flex-col justify-between">
+        <div>
+          <span class="inline-block px-2.5 py-1 rounded-lg text-xs font-bold bg-dore/20 text-dore-dark">Offre Midi</span>
+          <h3 class="mt-3 text-lg font-extrabold">Menu Express Bureau</h3>
+          <p class="mt-1 text-sm text-charbon/75">Demi-poulet grillé + frites maison + 1 boisson fraîche.</p>
+        </div>
+        <div class="mt-4 pt-4 border-t border-charbon/10 flex items-center justify-between">
+          <span class="font-black text-braise">5 200 FCFA</span>
+          <button type="button" data-add-id="menu-express" class="px-3.5 py-2 rounded-xl bg-charbon text-white text-xs font-bold hover:bg-braise transition-colors cursor-pointer">+ Ajouter</button>
+        </div>
+      </article>
+
+      <article class="rounded-2xl bg-white border border-charbon/10 p-5 card-lift flex flex-col justify-between">
+        <div>
+          <span class="inline-block px-2.5 py-1 rounded-lg text-xs font-bold bg-braise/15 text-braise">Seuil Livraison</span>
+          <h3 class="mt-3 text-lg font-extrabold">Livraison offerte dès 15 000 FCFA</h3>
+          <p class="mt-1 text-sm text-charbon/75">Sinon forfait indicatif de 1 200 FCFA en livraison dans votre ville.</p>
+        </div>
+        <div class="mt-4 pt-4 border-t border-charbon/10 flex items-center justify-between">
+          <span class="text-xs font-bold text-emerald-700">Calcul auto au panier</span>
+          <button type="button" data-open-cart="true" class="px-3.5 py-2 rounded-xl bg-dore text-charbon text-xs font-extrabold hover:bg-dore-light cursor-pointer">Ouvrir</button>
+        </div>
+      </article>
+
+      <article class="rounded-2xl bg-gradient-to-br from-charbon to-braise-dark text-creme p-5 card-lift flex flex-col justify-between">
+        <div>
+          <span class="inline-block px-2.5 py-1 rounded-lg text-xs font-bold bg-dore text-charbon">Sponsoring</span>
+          <h3 id="sponsor-title" class="mt-3 text-lg font-extrabold text-white">Encart Partenaire Local</h3>
+          <p id="sponsor-desc" class="mt-1 text-sm text-creme/80">Affichez ici une promotion partenaire, une boisson vedette ou un événement.</p>
+        </div>
+        <div class="mt-4 pt-4 border-t border-white/15 flex items-center justify-between">
+          <span class="text-xs text-dore-light font-semibold">Édition instantanée</span>
+          <button type="button" id="open-promo-editor-2" class="px-3.5 py-2 rounded-xl bg-dore text-charbon text-xs font-extrabold hover:bg-dore-light cursor-pointer">Modifier</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Carte Filtrable par Catégories -->
+  <section id="carte" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-widest text-braise">Carte Interactive</span>
+        <h2 class="text-2xl sm:text-4xl font-black text-charbon mt-1">Grillades, Menus, Boissons &amp; Extras</h2>
+      </div>
+
+      <div id="category-tabs" class="flex flex-wrap gap-2" role="tablist" aria-label="Filtrer la carte">
+        <button type="button" data-cat="all" class="cat-btn px-4 py-2 rounded-xl text-sm font-bold bg-braise text-white shadow cursor-pointer">Tout</button>
+        <button type="button" data-cat="Grillades" class="cat-btn px-4 py-2 rounded-xl text-sm font-bold bg-white text-charbon border border-charbon/15 hover:border-braise cursor-pointer">Grillades</button>
+        <button type="button" data-cat="Menus" class="cat-btn px-4 py-2 rounded-xl text-sm font-bold bg-white text-charbon border border-charbon/15 hover:border-braise cursor-pointer">Menus</button>
+        <button type="button" data-cat="Boissons" class="cat-btn px-4 py-2 rounded-xl text-sm font-bold bg-white text-charbon border border-charbon/15 hover:border-braise cursor-pointer">Boissons</button>
+        <button type="button" data-cat="Extras" class="cat-btn px-4 py-2 rounded-xl text-sm font-bold bg-white text-charbon border border-charbon/15 hover:border-braise cursor-pointer">Extras</button>
+      </div>
+    </div>
+
+    <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- Zones & Paiement -->
+  <section id="zones" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="rounded-2xl bg-white border border-charbon/10 p-6">
+        <h3 class="font-extrabold text-base text-braise">Livraison &amp; Retrait</h3>
+        <p class="mt-2 text-sm text-charbon/75">Livraison à <strong>Yaoundé</strong>, <strong>Douala</strong> et <strong>Bafoussam</strong>, ou retrait rapide sur place.</p>
+      </div>
+      <div class="rounded-2xl bg-white border border-charbon/10 p-6">
+        <h3 class="font-extrabold text-base text-braise">Paiements indicatifs</h3>
+        <p class="mt-2 text-sm text-charbon/75">Orange Money, MTN Mobile Money et espèces à la livraison (en FCFA).</p>
+      </div>
+      <div class="rounded-2xl bg-white border border-charbon/10 p-6">
+        <h3 class="font-extrabold text-base text-braise">Commande WhatsApp</h3>
+        <p class="mt-2 text-sm text-charbon/75">Récapitulatif automatique prêt à envoyer au numéro configuré dans le panier.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer & Rappel Search Console -->
+  <footer class="bg-charbon text-creme/80 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <p class="font-black text-white text-lg">Chicken Land</p>
+          <p class="text-xs text-creme/65">GitHub Pages : <span class="text-dore-light">https://e39825.github.io/chicken-land/</span></p>
+        </div>
+        <div class="text-xs text-creme/70">
+          SEO : <code class="text-dore-light">meta</code>, <code class="text-dore-light">Open Graph</code> &amp; <code class="text-dore-light">JSON-LD Restaurant</code>.
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-white/5 border border-dore/30 p-4 text-xs leading-relaxed text-creme/85">
+        <strong class="text-dore-light">Validation Google Search Console :</strong> conservez impérativement le fichier <code class="px-1.5 py-0.5 rounded bg-black/40 text-white">googleb8b87f8439eedae0.html</code> à la racine du dépôt <code class="text-white">E39825/chicken-land</code> (branche <code class="text-white">main</code>) lors de vos mises à jour.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Panier Latéral Interactif -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title">
+    <div id="cart-backdrop" class="drawer-backdrop fixed inset-0 bg-black/60 opacity-0"></div>
+    <div class="fixed inset-y-0 right-0 max-w-full flex pl-8">
+      <div id="cart-panel" class="drawer-panel w-screen max-w-md bg-creme text-charbon shadow-2xl flex flex-col translate-x-full">
+        <div class="px-5 py-4 bg-charbon text-white flex items-center justify-between">
+          <div>
+            <h2 id="cart-drawer-title" class="text-lg font-black">Votre Panier</h2>
+            <p class="text-xs text-creme/70">Livraison offerte dès 15 000 FCFA</p>
+          </div>
+          <button type="button" id="close-cart-btn" class="p-2 rounded-xl hover:bg-white/10 cursor-pointer" aria-label="Fermer le panier">✕</button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-5 space-y-5">
+          <div id="cart-items-list" class="space-y-3"></div>
+
+          <!-- Mode, Ville, Paiement & Numéro WhatsApp -->
+          <div class="rounded-2xl bg-white border border-charbon/10 p-4 space-y-3">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-braise">Mode &amp; Livraison</p>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" data-mode="Livraison" class="mode-btn py-2.5 px-3 rounded-xl text-xs font-bold bg-braise text-white cursor-pointer">Livraison</button>
+              <button type="button" data-mode="Retrait sur place" class="mode-btn py-2.5 px-3 rounded-xl text-xs font-bold bg-creme text-charbon border border-charbon/15 cursor-pointer">Retrait sur place</button>
+            </div>
+
+            <div id="city-box" class="space-y-2.5 pt-1">
+              <label class="block text-xs font-semibold text-charbon/80">
+                Ville de livraison
+                <select id="city-select" class="mt-1 w-full rounded-xl border border-charbon/20 bg-creme px-3 py-2 text-sm font-medium focus:outline-none focus:border-braise">
+                  <option value="Yaoundé">Yaoundé</option>
+                  <option value="Douala">Douala</option>
+                  <option value="Bafoussam">Bafoussam</option>
+                </select>
+              </label>
+              <label class="block text-xs font-semibold text-charbon/80">
+                Quartier / Repère
+                <input id="address-input" type="text" placeholder="Ex : Bastos, Akwa, Tamdja..." class="mt-1 w-full rounded-xl border border-charbon/20 bg-creme px-3 py-2 text-sm focus:outline-none focus:border-braise" />
+              </label>
+            </div>
+
+            <label class="block text-xs font-semibold text-charbon/80">
+              Moyen de paiement indicatif
+              <select id="payment-select" class="mt-1 w-full rounded-xl border border-charbon/20 bg-creme px-3 py-2 text-sm font-medium focus:outline-none focus:border-braise">
+                <option value="Orange Money">Orange Money</option>
+                <option value="MTN Mobile Money">MTN Mobile Money</option>
+                <option value="Espèces à la livraison">Espèces à la livraison</option>
+              </select>
+            </label>
+
+            <label class="block text-xs font-semibold text-charbon/80">
+              Numéro WhatsApp du restaurant
+              <input id="wa-number-input" type="tel" value="237600000000" class="mt-1 w-full rounded-xl border border-charbon/20 bg-creme px-3 py-2 text-sm focus:outline-none focus:border-braise" />
+            </label>
+          </div>
+
+          <!-- Calcul Automatique -->
+          <div class="rounded-2xl bg-white border border-charbon/10 p-4 space-y-2 text-sm">
+            <div class="flex justify-between text-charbon/75">
+              <span>Sous-total</span>
+              <span id="subtotal-val" class="font-semibold">0 FCFA</span>
+            </div>
+            <div class="flex justify-between text-charbon/75">
+              <span>Livraison</span>
+              <span id="delivery-val" class="font-semibold">0 FCFA</span>
+            </div>
+            <div class="flex justify-between text-base font-black text-charbon pt-2 border-t border-charbon/10">
+              <span>Total</span>
+              <span id="total-val" class="text-braise">0 FCFA</span>
+            </div>
+          </div>
+
+          <!-- Aperçu WhatsApp -->
+          <div class="rounded-2xl bg-charbon text-creme p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-dore-light">Message WhatsApp</span>
+              <button type="button" id="copy-wa-btn" class="text-xs underline hover:text-dore-light cursor-pointer">Copier</button>
+            </div>
+            <pre id="wa-preview" class="text-[11px] whitespace-pre-wrap font-mono text-creme/90 leading-relaxed"></pre>
+          </div>
+        </div>
+
+        <div class="p-4 bg-white border-t border-charbon/10 space-y-2">
+          <a
+            id="wa-send-btn"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-lg transition-colors"
+          >
+            <span>Envoyer sur WhatsApp</span>
+          </a>
+          <button type="button" id="clear-cart-btn" class="w-full py-2 text-xs font-semibold text-charbon/60 hover:text-braise cursor-pointer">
+            Vider le panier
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Éditeur Rapide Promo / Sponsoring -->
+  <div id="promo-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65" role="dialog" aria-modal="true" aria-labelledby="promo-modal-title">
+    <div class="w-full max-w-md rounded-3xl bg-white text-charbon p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 id="promo-modal-title" class="text-lg font-black">Éditer Promo / Sponsoring</h2>
+        <button type="button" id="close-promo-modal" class="p-1.5 rounded-lg hover:bg-charbon/10 cursor-pointer" aria-label="Fermer">✕</button>
+      </div>
+      <div class="space-y-3 text-sm">
+        <label class="block font-semibold">
+          Badge du bandeau
+          <input id="edit-promo-badge" type="text" class="mt-1 w-full rounded-xl border border-charbon/20 px-3 py-2" />
+        </label>
+        <label class="block font-semibold">
+          Texte du bandeau promotionnel
+          <input id="edit-promo-text" type="text" class="mt-1 w-full rounded-xl border border-charbon/20 px-3 py-2" />
+        </label>
+        <label class="block font-semibold">
+          Titre encart sponsoring
+          <input id="edit-sponsor-title" type="text" class="mt-1 w-full rounded-xl border border-charbon/20 px-3 py-2" />
+        </label>
+        <label class="block font-semibold">
+          Description encart sponsoring
+          <textarea id="edit-sponsor-desc" rows="2" class="mt-1 w-full rounded-xl border border-charbon/20 px-3 py-2"></textarea>
+        </label>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" id="cancel-promo-modal" class="px-4 py-2 rounded-xl border border-charbon/20 text-sm font-semibold cursor-pointer">Annuler</button>
+        <button type="button" id="save-promo-modal" class="px-4 py-2 rounded-xl bg-braise text-white text-sm font-bold cursor-pointer">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-charbon text-white text-xs sm:text-sm font-semibold shadow-xl border border-dore/50"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const FREE_DELIVERY_THRESHOLD = 15000;
+      const DELIVERY_FEE = 1200;
+
+      const CATALOG = [
+        {
+          id: 'grill-poulet',
+          name: 'Poulet Braisé Entier',
+          category: 'Grillades',
+          price: 9500,
+          tag: 'Braise',
+          desc: 'Mariné aux épices locales, grillé au charbon, sauce piment maison.'
+        },
+        {
+          id: 'grill-ailes',
+          name: '8 Ailes Grillées Épicées',
+          category: 'Grillades',
+          price: 5400,
+          tag: 'Populaire',
+          desc: 'Ailes croustillantes et laquées au citron vert et piment doux.'
+        },
+        {
+          id: 'menu-express',
+          name: 'Menu Express Bureau',
+          category: 'Menus',
+          price: 5200,
+          tag: 'Midi',
+          desc: 'Demi-poulet grillé + frites maison + 1 boisson fraîche.'
+        },
+        {
+          id: 'menu-duo',
+          name: 'Menu Duo Grillé',
+          category: 'Menus',
+          price: 6800,
+          tag: 'Promo',
+          desc: '5 morceaux grillés + 1 alloco XL + 2 boissons au choix.'
+        },
+        {
+          id: 'menu-famille',
+          name: 'Menu Famille Chicken Land',
+          category: 'Menus',
+          price: 16500,
+          tag: 'Best-seller',
+          desc: 'Poulet braisé entier, 2 alloco XL, frites maison & 4 boissons.'
+        },
+        {
+          id: 'boisson-folere',
+          name: 'Foléré Glacé Maison (50 cl)',
+          category: 'Boissons',
+          price: 1000,
+          tag: 'Frais',
+          desc: 'Hibiscus, ananas et menthe préparés chaque matin.'
+        },
+        {
+          id: 'boisson-soda',
+          name: 'Canette Soda Glacée',
+          category: 'Boissons',
+          price: 900,
+          tag: null,
+          desc: 'Boisson gazeuse bien fraîche.'
+        },
+        {
+          id: 'extra-alloco',
+          name: 'Alloco Plantain XL',
+          category: 'Extras',
+          price: 1500,
+          tag: 'Local',
+          desc: 'Bananes plantains mûres dorées à point.'
+        },
+        {
+          id: 'extra-frites',
+          name: 'Frites Maison',
+          category: 'Extras',
+          price: 1500,
+          tag: null,
+          desc: 'Frites croustillantes à l’extérieur, fondantes à l’intérieur.'
+        }
+      ];
+
+      const state = {
+        category: 'all',
+        cart: {},
+        mode: 'Livraison',
+        city: 'Yaoundé',
+        address: '',
+        payment: 'Orange Money',
+        waPhone: '237600000000',
+        isOpen: true,
+        promoBadge: 'PROMO',
+        promoText: 'Menu Duo Grillé + 2 Boissons à 6 800 FCFA — Livraison offerte dès 15 000 FCFA.',
+        sponsorTitle: 'Encart Partenaire Local',
+        sponsorDesc: 'Affichez ici une promotion partenaire, une boisson vedette ou un événement.'
+      };
+
+      const formatFCFA = (n) => `${Number(n || 0).toLocaleString('fr-FR')} FCFA`;
+
+      const showToast = (msg) => {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.remove('hidden');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toast.classList.add('hidden'), 2300);
+      };
+
+      const renderCatalog = () => {
+        const grid = document.getElementById('menu-grid');
+        const list = state.category === 'all'
+          ? CATALOG
+          : CATALOG.filter((item) => item.category === state.category);
+
+        grid.innerHTML = list.map((item) => `
+          <article class="rounded-2xl bg-white border border-charbon/10 p-5 card-lift flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-charbon/55">${item.category}</span>
+                ${item.tag ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-dore/20 text-dore-dark">${item.tag}</span>` : ''}
+              </div>
+              <h3 class="text-lg font-extrabold text-charbon">${item.name}</h3>
+              <p class="mt-1.5 text-sm text-charbon/75 leading-relaxed">${item.desc}</p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-charbon/10 flex items-center justify-between gap-3">
+              <span class="text-base font-black text-braise">${formatFCFA(item.price)}</span>
+              <button
+                type="button"
+                data-add-id="${item.id}"
+                class="px-4 py-2 rounded-xl bg-braise hover:bg-braise-dark text-white text-sm font-bold transition-transform active:scale-95 cursor-pointer"
+              >
+                + Ajouter
+              </button>
+            </div>
+          </article>
+        `).join('');
+      };
+
+      const addItem = (id) => {
+        const item = CATALOG.find((c) => c.id === id);
+        if (!item) return;
+        state.cart[id] = (state.cart[id] || 0) + 1;
+        renderCart();
+        showToast(`${item.name} ajouté`);
+      };
+
+      const updateQty = (id, delta) => {
+        const next = (state.cart[id] || 0) + delta;
+        if (next <= 0) delete state.cart[id];
+        else state.cart[id] = next;
+        renderCart();
+      };
+
+      const renderCart = () => {
+        const entries = Object.entries(state.cart);
+        const count = entries.reduce((acc, [, q]) => acc + q, 0);
+        document.getElementById('cart-badge').textContent = String(count);
+
+        const listEl = document.getElementById('cart-items-list');
+        if (entries.length === 0) {
+          listEl.innerHTML = `
+            <div class="rounded-2xl bg-white border border-dashed border-charbon/20 p-6 text-center text-sm text-charbon/65">
+              Votre panier est vide. Ajoutez un article depuis la carte.
+            </div>
+          `;
+        } else {
+          listEl.innerHTML = entries.map(([id, qty]) => {
+            const item = CATALOG.find((c) => c.id === id);
+            if (!item) return '';
+            return `
+              <div class="rounded-2xl bg-white border border-charbon/10 p-3.5 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="font-bold text-sm text-charbon truncate">${item.name}</p>
+                  <p class="text-xs text-braise font-semibold">${formatFCFA(item.price * qty)}</p>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" data-qty-id="${id}" data-delta="-1" class="w-7 h-7 rounded-lg bg-creme border border-charbon/20 font-bold cursor-pointer">−</button>
+                  <span class="w-6 text-center text-sm font-extrabold">${qty}</span>
+                  <button type="button" data-qty-id="${id}" data-delta="1" class="w-7 h-7 rounded-lg bg-charbon text-white font-bold cursor-pointer">+</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        const subtotal = entries.reduce((acc, [id, qty]) => {
+          const item = CATALOG.find((c) => c.id === id);
+          return acc + (item ? item.price * qty : 0);
+        }, 0);
+
+        const isFreeDelivery = subtotal >= FREE_DELIVERY_THRESHOLD || state.mode === 'Retrait sur place' || subtotal === 0;
+        const deliveryFee = isFreeDelivery ? 0 : DELIVERY_FEE;
+        const total = subtotal + deliveryFee;
+
+        document.getElementById('subtotal-val').textContent = formatFCFA(subtotal);
+        document.getElementById('delivery-val').textContent = state.mode === 'Retrait sur place'
+          ? 'Gratuit (Retrait)'
+          : (subtotal >= FREE_DELIVERY_THRESHOLD && subtotal > 0 ? 'Offerte' : formatFCFA(deliveryFee));
+        document.getElementById('total-val').textContent = formatFCFA(total);
+
+        const lines = [
+          '🍗 *Commande Chicken Land*',
+          `Mode : ${state.mode}${state.mode === 'Livraison' ? ` (${state.city})` : ''}`,
+          state.mode === 'Livraison' && state.address ? `Quartier : ${state.address}` : null,
+          '',
+          ...(entries.length
+            ? entries.map(([id, qty]) => {
+                const item = CATALOG.find((c) => c.id === id);
+                return `• ${qty}x ${item.name} (${formatFCFA(item.price * qty)})`;
+              })
+            : ['• Aucun article']),
+          '',
+          `Sous-total : ${formatFCFA(subtotal)}`,
+          `Livraison : ${state.mode === 'Retrait sur place' ? 'Gratuit' : (deliveryFee === 0 && subtotal > 0 ? 'Offerte' : formatFCFA(deliveryFee))}`,
+          `Total : *${formatFCFA(total)}*`,
+          `Paiement : ${state.payment}`
+        ].filter(Boolean).join('\n');
+
+        document.getElementById('wa-preview').textContent = lines;
+        const cleanPhone = (state.waPhone || '237600000000').replace(/\D/g, '');
+        document.getElementById('wa-send-btn').href = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(lines)}`;
+      };
+
+      const setCartOpen = (open) => {
+        const drawer = document.getElementById('cart-drawer');
+        const backdrop = document.getElementById('cart-backdrop');
+        const panel = document.getElementById('cart-panel');
+        if (open) {
+          drawer.classList.remove('hidden');
+          requestAnimationFrame(() => {
+            backdrop.classList.remove('opacity-0');
+            panel.classList.remove('translate-x-full');
+          });
+        } else {
+          backdrop.classList.add('opacity-0');
+          panel.classList.add('translate-x-full');
+          setTimeout(() => drawer.classList.add('hidden'), 280);
+        }
+      };
+
+      document.addEventListener('click', (e) => {
+        const addBtn = e.target.closest('[data-add-id]');
+        if (addBtn) {
+          addItem(addBtn.getAttribute('data-add-id'));
+          return;
+        }
+        const qtyBtn = e.target.closest('[data-qty-id]');
+        if (qtyBtn) {
+          updateQty(qtyBtn.getAttribute('data-qty-id'), Number(qtyBtn.getAttribute('data-delta')));
+          return;
+        }
+        if (e.target.closest('[data-open-cart="true"]')) {
+          setCartOpen(true);
+          return;
+        }
+        const catBtn = e.target.closest('.cat-btn');
+        if (catBtn) {
+          state.category = catBtn.getAttribute('data-cat');
+          document.querySelectorAll('.cat-btn').forEach((b) => {
+            const active = b === catBtn;
+            b.className = active
+              ? 'cat-btn px-4 py-2 rounded-xl text-sm font-bold bg-braise text-white shadow cursor-pointer'
+              : 'cat-btn px-4 py-2 rounded-xl text-sm font-bold bg-white text-charbon border border-charbon/15 hover:border-braise cursor-pointer';
+          });
+          renderCatalog();
+        }
+      });
+
+      document.getElementById('open-cart-btn').addEventListener('click', () => setCartOpen(true));
+      document.getElementById('close-cart-btn').addEventListener('click', () => setCartOpen(false));
+      document.getElementById('cart-backdrop').addEventListener('click', () => setCartOpen(false));
+      document.getElementById('quick-add-family').addEventListener('click', () => {
+        addItem('menu-famille');
+        setCartOpen(true);
+      });
+      document.getElementById('clear-cart-btn').addEventListener('click', () => {
+        state.cart = {};
+        renderCart();
+        showToast('Panier vidé');
+      });
+
+      document.querySelectorAll('.mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.mode = btn.getAttribute('data-mode');
+          document.querySelectorAll('.mode-btn').forEach((b) => {
+            const active = b.getAttribute('data-mode') === state.mode;
+            b.className = active
+              ? 'mode-btn py-2.5 px-3 rounded-xl text-xs font-bold bg-braise text-white cursor-pointer'
+              : 'mode-btn py-2.5 px-3 rounded-xl text-xs font-bold bg-creme text-charbon border border-charbon/15 cursor-pointer';
+          });
+          document.getElementById('city-box').classList.toggle('hidden', state.mode === 'Retrait sur place');
+          renderCart();
+        });
+      });
+
+      document.getElementById('city-select').addEventListener('change', (e) => {
+        state.city = e.target.value;
+        renderCart();
+      });
+      document.getElementById('address-input').addEventListener('input', (e) => {
+        state.address = e.target.value;
+        renderCart();
+      });
+      document.getElementById('payment-select').addEventListener('change', (e) => {
+        state.payment = e.target.value;
+        renderCart();
+      });
+      document.getElementById('wa-number-input').addEventListener('input', (e) => {
+        state.waPhone = e.target.value;
+        renderCart();
+      });
+
+      document.getElementById('copy-wa-btn').addEventListener('click', () => {
+        const text = document.getElementById('wa-preview').textContent;
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Message WhatsApp copié');
+        } catch (err) {
+          showToast('Copie impossible');
+        }
+        document.body.removeChild(ta);
+      });
+
+      // Mobile nav & status
+      const navBtn = document.getElementById('mobile-nav-btn');
+      const mobileNav = document.getElementById('mobile-nav');
+      navBtn.addEventListener('click', () => {
+        const expanded = navBtn.getAttribute('aria-expanded') === 'true';
+        navBtn.setAttribute('aria-expanded', String(!expanded));
+        mobileNav.classList.toggle('hidden');
+      });
+
+      document.getElementById('toggle-status-btn').addEventListener('click', () => {
+        state.isOpen = !state.isOpen;
+        const badge = document.getElementById('kitchen-status');
+        badge.innerHTML = state.isOpen
+          ? '<span class="w-2 h-2 rounded-full bg-emerald-400"></span> Ouvert'
+          : '<span class="w-2 h-2 rounded-full bg-amber-400"></span> Pause';
+        document.getElementById('mobile-status-label').textContent = state.isOpen ? 'Statut : Ouvert' : 'Statut : Pause';
+        showToast(state.isOpen ? 'Cuisine ouverte' : 'Cuisine en pause');
+      });
+
+      // Promo / Sponsoring Editor
+      const promoModal = document.getElementById('promo-modal');
+      const openPromoModal = () => {
+        document.getElementById('edit-promo-badge').value = state.promoBadge;
+        document.getElementById('edit-promo-text').value = state.promoText;
+        document.getElementById('edit-sponsor-title').value = state.sponsorTitle;
+        document.getElementById('edit-sponsor-desc').value = state.sponsorDesc;
+        promoModal.classList.remove('hidden');
+        promoModal.classList.add('flex');
+      };
+      const closePromoModal = () => {
+        promoModal.classList.add('hidden');
+        promoModal.classList.remove('flex');
+      };
+
+      document.getElementById('open-promo-editor').addEventListener('click', openPromoModal);
+      document.getElementById('open-promo-editor-2').addEventListener('click', openPromoModal);
+      document.getElementById('close-promo-modal').addEventListener('click', closePromoModal);
+      document.getElementById('cancel-promo-modal').addEventListener('click', closePromoModal);
+      document.getElementById('save-promo-modal').addEventListener('click', () => {
+        state.promoBadge = document.getElementById('edit-promo-badge').value.trim() || state.promoBadge;
+        state.promoText = document.getElementById('edit-promo-text').value.trim() || state.promoText;
+        state.sponsorTitle = document.getElementById('edit-sponsor-title').value.trim() || state.sponsorTitle;
+        state.sponsorDesc = document.getElementById('edit-sponsor-desc').value.trim() || state.sponsorDesc;
+        document.getElementById('promo-badge').textContent = state.promoBadge;
+        document.getElementById('promo-text').textContent = state.promoText;
+        document.getElementById('sponsor-title').textContent = state.sponsorTitle;
+        document.getElementById('sponsor-desc').textContent = state.sponsorDesc;
+        closePromoModal();
+        showToast('Promo / sponsoring mis à jour');
+      });
+
+      renderCatalog();
+      renderCart();
+    })();
+  </script>
+</body>
+</html>
