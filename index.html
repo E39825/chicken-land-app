@@ -7,7 +7,8 @@
   <meta name="description" content="Chicken Land au Cameroun : grillades, menus poulet croustillant, boissons et extras en FCFA. Livraison à Yaoundé, Douala et Bafoussam ou retrait sur place via WhatsApp." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://e39825.github.io/chicken-land/" />
-
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#C2410C" />
   <!-- Open Graph Metadata -->
   <meta property="og:type" content="restaurant" />
   <meta property="og:site_name" content="Chicken Land" />
@@ -896,5 +897,12 @@
       renderCart();
     })();
   </script>
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js');
+    });
+  }
+</script>
 </body>
 </html>
